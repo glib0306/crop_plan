@@ -1,0 +1,9 @@
+# The AI service runs on the Python 3.7 standard library alone.
+# These are needed only for model training (POST /api/v1/ai/models/train).
+# Last releases supporting Python 3.7 - download wheels once into vendor/python
+# and install offline:  pip install --no-index --find-links ../vendor/python -r requirements-optional.txt
+numpy==1.21.6
+scipy==1.7.3
+scikit-learn==1.0.2
+joblib==1.3.2
+threadpoolctl==3.1.0

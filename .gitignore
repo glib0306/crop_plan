@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+.env
+storage/
+ai-service/models/*/
+__pycache__/
+*.pyc
+frontend/public/tiles/*
+!frontend/public/tiles/README.txt
+# record ids written by scripts/e2e/workflow.py for sweep.py
+scripts/e2e/ids.json

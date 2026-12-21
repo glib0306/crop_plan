@@ -1,0 +1,961 @@
+{
+ "crops": [
+  {
+   "code": "MAIZE",
+   "common_name": "Maize",
+   "family": "Poaceae",
+   "category": "cereal",
+   "days": 125,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    10,
+    18,
+    33,
+    47
+   ],
+   "ph": [
+    4.5,
+    5.8,
+    7.8,
+    8.5
+   ],
+   "rain": [
+    400,
+    600,
+    1200,
+    1800
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 0.75,
+   "plant_spacing_m": 0.25,
+   "potential_t_ha": 10,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 25,
+     "kc": 0.3
+    },
+    {
+     "name": "development",
+     "days": 40,
+     "kc": 0.7
+    },
+    {
+     "name": "mid",
+     "days": 40,
+     "kc": 1.2
+    },
+    {
+     "name": "late",
+     "days": 20,
+     "kc": 0.6
+    }
+   ],
+   "root_depth_m": 1.5,
+   "height_m": 2.5,
+   "canopy": "tall",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "RICE",
+   "common_name": "Rice (paddy)",
+   "family": "Poaceae",
+   "category": "cereal",
+   "days": 135,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    10,
+    20,
+    30,
+    36
+   ],
+   "ph": [
+    4.0,
+    5.5,
+    7.0,
+    8.0
+   ],
+   "rain": [
+    1000,
+    1500,
+    2000,
+    4000
+   ],
+   "water_need": "high",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 0.2,
+   "plant_spacing_m": 0.2,
+   "potential_t_ha": 7,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 30,
+     "kc": 1.05
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 1.1
+    },
+    {
+     "name": "mid",
+     "days": 60,
+     "kc": 1.2
+    },
+    {
+     "name": "late",
+     "days": 30,
+     "kc": 0.9
+    }
+   ],
+   "root_depth_m": 0.6,
+   "height_m": 1.0,
+   "canopy": "medium",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "WHEAT",
+   "common_name": "Wheat",
+   "family": "Poaceae",
+   "category": "cereal",
+   "days": 130,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    5,
+    15,
+    23,
+    32
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.5,
+    8.5
+   ],
+   "rain": [
+    300,
+    450,
+    650,
+    1000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": true,
+   "row_spacing_m": 0.2,
+   "plant_spacing_m": 0.03,
+   "potential_t_ha": 6,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.4
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 50,
+     "kc": 1.15
+    },
+    {
+     "name": "late",
+     "days": 30,
+     "kc": 0.35
+    }
+   ],
+   "root_depth_m": 1.2,
+   "height_m": 1.0,
+   "canopy": "medium",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "SOYBEAN",
+   "common_name": "Soybean",
+   "family": "Fabaceae",
+   "category": "legume",
+   "days": 115,
+   "perennial": false,
+   "n_fixer": true,
+   "temp": [
+    10,
+    20,
+    30,
+    38
+   ],
+   "ph": [
+    5.0,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "rain": [
+    450,
+    600,
+    1000,
+    1500
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 0.45,
+   "plant_spacing_m": 0.05,
+   "potential_t_ha": 3.5,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 15,
+     "kc": 0.4
+    },
+    {
+     "name": "development",
+     "days": 15,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 40,
+     "kc": 1.15
+    },
+    {
+     "name": "late",
+     "days": 15,
+     "kc": 0.5
+    }
+   ],
+   "root_depth_m": 1.0,
+   "height_m": 0.9,
+   "canopy": "medium",
+   "shade_tolerance": "medium"
+  },
+  {
+   "code": "BEAN",
+   "common_name": "Common bean",
+   "family": "Fabaceae",
+   "category": "legume",
+   "days": 95,
+   "perennial": false,
+   "n_fixer": true,
+   "temp": [
+    10,
+    16,
+    25,
+    32
+   ],
+   "ph": [
+    5.0,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    300,
+    400,
+    600,
+    1200
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 0.45,
+   "plant_spacing_m": 0.1,
+   "potential_t_ha": 2.5,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.4
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 40,
+     "kc": 1.15
+    },
+    {
+     "name": "late",
+     "days": 20,
+     "kc": 0.35
+    }
+   ],
+   "root_depth_m": 0.7,
+   "height_m": 0.5,
+   "canopy": "low",
+   "shade_tolerance": "medium"
+  },
+  {
+   "code": "TOMATO",
+   "common_name": "Tomato",
+   "family": "Solanaceae",
+   "category": "vegetable",
+   "days": 120,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    10,
+    20,
+    27,
+    35
+   ],
+   "ph": [
+    5.0,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    400,
+    600,
+    1300,
+    1800
+   ],
+   "water_need": "high",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 1.2,
+   "plant_spacing_m": 0.45,
+   "potential_t_ha": 60,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 30,
+     "kc": 0.6
+    },
+    {
+     "name": "development",
+     "days": 40,
+     "kc": 0.8
+    },
+    {
+     "name": "mid",
+     "days": 40,
+     "kc": 1.15
+    },
+    {
+     "name": "late",
+     "days": 25,
+     "kc": 0.8
+    }
+   ],
+   "root_depth_m": 0.9,
+   "height_m": 1.5,
+   "canopy": "climbing",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "POTATO",
+   "common_name": "Potato",
+   "family": "Solanaceae",
+   "category": "root_tuber",
+   "days": 110,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    5,
+    15,
+    22,
+    28
+   ],
+   "ph": [
+    4.8,
+    5.0,
+    6.5,
+    7.5
+   ],
+   "rain": [
+    300,
+    500,
+    800,
+    1200
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 0.75,
+   "plant_spacing_m": 0.3,
+   "potential_t_ha": 35,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 25,
+     "kc": 0.5
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 45,
+     "kc": 1.15
+    },
+    {
+     "name": "late",
+     "days": 30,
+     "kc": 0.75
+    }
+   ],
+   "root_depth_m": 0.5,
+   "height_m": 0.6,
+   "canopy": "low",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "CABBAGE",
+   "common_name": "Cabbage",
+   "family": "Brassicaceae",
+   "category": "vegetable",
+   "days": 100,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    0,
+    15,
+    20,
+    30
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.5,
+    8.0
+   ],
+   "rain": [
+    300,
+    400,
+    700,
+    1200
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": true,
+   "row_spacing_m": 0.6,
+   "plant_spacing_m": 0.45,
+   "potential_t_ha": 50,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 40,
+     "kc": 0.7
+    },
+    {
+     "name": "development",
+     "days": 60,
+     "kc": 0.85
+    },
+    {
+     "name": "mid",
+     "days": 50,
+     "kc": 1.05
+    },
+    {
+     "name": "late",
+     "days": 15,
+     "kc": 0.95
+    }
+   ],
+   "root_depth_m": 0.5,
+   "height_m": 0.4,
+   "canopy": "low",
+   "shade_tolerance": "medium"
+  },
+  {
+   "code": "CUCUMBER",
+   "common_name": "Cucumber",
+   "family": "Cucurbitaceae",
+   "category": "vegetable",
+   "days": 90,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    12,
+    18,
+    30,
+    35
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    400,
+    500,
+    1000,
+    1500
+   ],
+   "water_need": "high",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 1.2,
+   "plant_spacing_m": 0.4,
+   "potential_t_ha": 30,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.6
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 40,
+     "kc": 1.0
+    },
+    {
+     "name": "late",
+     "days": 15,
+     "kc": 0.75
+    }
+   ],
+   "root_depth_m": 0.6,
+   "height_m": 2.0,
+   "canopy": "climbing",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "LETTUCE",
+   "common_name": "Lettuce",
+   "family": "Asteraceae",
+   "category": "vegetable",
+   "days": 70,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    4,
+    12,
+    22,
+    28
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    300,
+    350,
+    600,
+    1000
+   ],
+   "water_need": "medium",
+   "light": "partial",
+   "frost_tolerant": true,
+   "row_spacing_m": 0.3,
+   "plant_spacing_m": 0.25,
+   "potential_t_ha": 25,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.7
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.85
+    },
+    {
+     "name": "mid",
+     "days": 15,
+     "kc": 1.0
+    },
+    {
+     "name": "late",
+     "days": 10,
+     "kc": 0.95
+    }
+   ],
+   "root_depth_m": 0.3,
+   "height_m": 0.25,
+   "canopy": "low",
+   "shade_tolerance": "high"
+  },
+  {
+   "code": "ONION",
+   "common_name": "Onion",
+   "family": "Amaryllidaceae",
+   "category": "vegetable",
+   "days": 130,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    4,
+    12,
+    25,
+    30
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "rain": [
+    300,
+    350,
+    600,
+    1000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": true,
+   "row_spacing_m": 0.3,
+   "plant_spacing_m": 0.1,
+   "potential_t_ha": 35,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 15,
+     "kc": 0.7
+    },
+    {
+     "name": "development",
+     "days": 25,
+     "kc": 0.85
+    },
+    {
+     "name": "mid",
+     "days": 70,
+     "kc": 1.05
+    },
+    {
+     "name": "late",
+     "days": 40,
+     "kc": 0.75
+    }
+   ],
+   "root_depth_m": 0.4,
+   "height_m": 0.4,
+   "canopy": "low",
+   "shade_tolerance": "medium"
+  },
+  {
+   "code": "CARROT",
+   "common_name": "Carrot",
+   "family": "Apiaceae",
+   "category": "root_tuber",
+   "days": 100,
+   "perennial": false,
+   "n_fixer": false,
+   "temp": [
+    5,
+    15,
+    22,
+    30
+   ],
+   "ph": [
+    5.5,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    300,
+    400,
+    600,
+    1000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": true,
+   "row_spacing_m": 0.3,
+   "plant_spacing_m": 0.05,
+   "potential_t_ha": 40,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.7
+    },
+    {
+     "name": "development",
+     "days": 30,
+     "kc": 0.85
+    },
+    {
+     "name": "mid",
+     "days": 30,
+     "kc": 1.05
+    },
+    {
+     "name": "late",
+     "days": 20,
+     "kc": 0.95
+    }
+   ],
+   "root_depth_m": 0.8,
+   "height_m": 0.3,
+   "canopy": "low",
+   "shade_tolerance": "medium"
+  },
+  {
+   "code": "APPLE",
+   "common_name": "Apple",
+   "family": "Rosaceae",
+   "category": "fruit",
+   "days": 365,
+   "perennial": true,
+   "n_fixer": false,
+   "temp": [
+    -25,
+    15,
+    24,
+    35
+   ],
+   "ph": [
+    5.0,
+    6.0,
+    7.0,
+    7.5
+   ],
+   "rain": [
+    500,
+    900,
+    1300,
+    2000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": true,
+   "row_spacing_m": 4.0,
+   "plant_spacing_m": 2.0,
+   "potential_t_ha": 40,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 20,
+     "kc": 0.6
+    },
+    {
+     "name": "development",
+     "days": 70,
+     "kc": 0.8
+    },
+    {
+     "name": "mid",
+     "days": 120,
+     "kc": 1.1
+    },
+    {
+     "name": "late",
+     "days": 60,
+     "kc": 0.85
+    }
+   ],
+   "root_depth_m": 1.5,
+   "height_m": 4.0,
+   "canopy": "tree",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "ORANGE",
+   "common_name": "Sweet orange",
+   "family": "Rutaceae",
+   "category": "fruit",
+   "days": 365,
+   "perennial": true,
+   "n_fixer": false,
+   "temp": [
+    13,
+    20,
+    30,
+    38
+   ],
+   "ph": [
+    5.0,
+    6.0,
+    7.5,
+    8.0
+   ],
+   "rain": [
+    900,
+    1200,
+    2000,
+    3000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 6.0,
+   "plant_spacing_m": 4.0,
+   "potential_t_ha": 30,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 60,
+     "kc": 0.7
+    },
+    {
+     "name": "development",
+     "days": 90,
+     "kc": 0.65
+    },
+    {
+     "name": "mid",
+     "days": 120,
+     "kc": 0.65
+    },
+    {
+     "name": "late",
+     "days": 95,
+     "kc": 0.7
+    }
+   ],
+   "root_depth_m": 1.2,
+   "height_m": 5.0,
+   "canopy": "tree",
+   "shade_tolerance": "low"
+  },
+  {
+   "code": "MANGO",
+   "common_name": "Mango",
+   "family": "Anacardiaceae",
+   "category": "fruit",
+   "days": 365,
+   "perennial": true,
+   "n_fixer": false,
+   "temp": [
+    10,
+    24,
+    30,
+    42
+   ],
+   "ph": [
+    4.5,
+    5.5,
+    7.5,
+    8.0
+   ],
+   "rain": [
+    600,
+    1000,
+    1800,
+    3000
+   ],
+   "water_need": "medium",
+   "light": "full_sun",
+   "frost_tolerant": false,
+   "row_spacing_m": 8.0,
+   "plant_spacing_m": 8.0,
+   "potential_t_ha": 15,
+   "stages": [
+    {
+     "name": "initial",
+     "days": 60,
+     "kc": 0.6
+    },
+    {
+     "name": "development",
+     "days": 90,
+     "kc": 0.75
+    },
+    {
+     "name": "mid",
+     "days": 120,
+     "kc": 0.85
+    },
+    {
+     "name": "late",
+     "days": 95,
+     "kc": 0.7
+    }
+   ],
+   "root_depth_m": 2.0,
+   "height_m": 10.0,
+   "canopy": "tree",
+   "shade_tolerance": "low"
+  }
+ ],
+ "family_gap_seasons": {
+  "Poaceae": 1,
+  "Fabaceae": 2,
+  "Solanaceae": 3,
+  "Brassicaceae": 3,
+  "Cucurbitaceae": 2,
+  "Amaranthaceae": 2,
+  "Amaryllidaceae": 3,
+  "Apiaceae": 2,
+  "Asteraceae": 2,
+  "Rosaceae": 0,
+  "Rutaceae": 0,
+  "Anacardiaceae": 0
+ },
+ "compatibility": [
+  {
+   "a": "MAIZE",
+   "b": "BEAN",
+   "score": 70,
+   "relationship": "beneficial",
+   "reason": "Legume N-fixation; maize provides climbing support (milpa system)."
+  },
+  {
+   "a": "MAIZE",
+   "b": "SOYBEAN",
+   "score": 50,
+   "relationship": "beneficial",
+   "reason": "Strip intercrop widely studied; complementary canopy height and N fixation."
+  },
+  {
+   "a": "TOMATO",
+   "b": "LETTUCE",
+   "score": 30,
+   "relationship": "beneficial",
+   "reason": "Lettuce tolerates partial shade under tomato; different root depths."
+  },
+  {
+   "a": "CARROT",
+   "b": "ONION",
+   "score": 40,
+   "relationship": "beneficial",
+   "reason": "Commonly paired; differing root architecture."
+  },
+  {
+   "a": "CABBAGE",
+   "b": "ONION",
+   "score": 30,
+   "relationship": "beneficial",
+   "reason": "Commonly paired companion crops."
+  },
+  {
+   "a": "TOMATO",
+   "b": "POTATO",
+   "score": -80,
+   "relationship": "antagonistic",
+   "reason": "Same family; shared late blight (Phytophthora infestans)."
+  },
+  {
+   "a": "BEAN",
+   "b": "ONION",
+   "score": -40,
+   "relationship": "antagonistic",
+   "reason": "Alliums are reported to suppress legume growth."
+  },
+  {
+   "a": "CUCUMBER",
+   "b": "POTATO",
+   "score": -30,
+   "relationship": "antagonistic",
+   "reason": "Reported increased blight susceptibility; competition for water."
+  }
+ ]
+}

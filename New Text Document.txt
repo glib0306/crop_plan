@@ -1,0 +1,1754 @@
+# CROP LAYOUT INTELLIGENCE SYSTEM (CLIS)
+# SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+**Document Version:** 1.0  
+**Project Name:** Crop Layout Intelligence System  
+**Abbreviation:** CLIS  
+**Document Type:** Software Requirements Specification  
+**Deployment:** Fully Local / Offline  
+**Application Platform:** Web Application  
+**Development Environment:** Visual Studio Code  
+**Status:** Baseline Specification  
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Project Description
+
+The Crop Layout Intelligence System (CLIS) is a comprehensive agricultural planning, design, optimization, visualization, and intelligence platform.
+
+The system shall support the design and management of agricultural environments, including:
+
+- Open-field farming.
+- Vegetable farming.
+- Greenhouse farming.
+- Polyhouse farming.
+- Hydroponics.
+- Aquaponics.
+- Vertical farming.
+- High-rise and apartment farming.
+- Orchard and fruit plantations.
+- Rice and cereal cultivation.
+- Agroforestry.
+- Intercropping and mixed cropping.
+- Research and experimental farms.
+
+CLIS shall integrate GIS mapping, interactive 2D layout design, 3D visualization, crop allocation, crop rotation, intercropping analysis, irrigation planning, soil management, agricultural calculations, AI recommendations, and production forecasting.
+
+The complete platform shall operate locally without requiring internet access.
+
+## 1.2 Project Objectives
+
+1. Digitize agricultural land and farm environments.
+2. Design accurate agricultural layouts.
+3. Optimize crop allocation and planting density.
+4. Calculate plant spacing and population.
+5. Manage crop rotation and intercropping.
+6. Design greenhouses and controlled environments.
+7. Design hydroponic and aquaponic facilities.
+8. Design vertical farming facilities.
+9. Plan irrigation and nutrient distribution.
+10. Analyze soil and environmental suitability.
+11. Apply artificial intelligence to agricultural planning.
+12. Estimate production and agricultural resource requirements.
+13. Improve agricultural land utilization.
+14. Reduce unnecessary production costs.
+15. Maintain complete farm planning histories.
+16. Support multiple farms and organizations.
+17. Operate independently of internet connectivity.
+
+## 1.3 Project Scope
+
+CLIS shall be a general-purpose agricultural layout intelligence platform, not restricted to a specific crop, country, farm size, or agricultural production method.
+
+The platform shall support both small-scale and large-scale agricultural environments.
+
+---
+
+# 2. TECHNOLOGY REQUIREMENTS
+
+## 2.1 Fixed Technology Baseline
+
+The following technology versions are mandatory project constraints.
+
+| Component | Required Technology |
+|---|---|
+| Backend Runtime | Node.js 12 |
+| Backend Framework | Express.js |
+| Frontend Framework | Next.js 12 |
+| Programming Language | TypeScript |
+| UI Framework | Material-UI |
+| Database | MySQL 5.6.3 target build |
+| AI Programming | Python 3.7 |
+| GIS Mapping | React-Leaflet |
+| 3D Visualization | Three.js |
+| Geographic Data | GeoJSON |
+| Real-time Communication | WebSocket |
+| IDE | Visual Studio Code |
+| Deployment | Local Web Server |
+| AI Hardware | CPU only |
+
+All exact dependency releases shall be verified and locked before development.
+
+The specified legacy versions must not be silently upgraded.
+
+The exact MySQL 5.6.3 build must be identified and tested. It must not be assumed to have the same capabilities as later MySQL 5.6 production releases.
+
+The selected technology versions are legacy and unsupported. Production deployment requires network isolation, security controls, vulnerability assessment, offline package management, and a documented migration strategy.
+
+## 2.2 Offline Development Policy
+
+The entire development and deployment process shall support local operation.
+
+The project shall maintain:
+
+- Local source code.
+- Local Node.js packages.
+- Local Python packages.
+- Local database installation packages.
+- Local frontend assets.
+- Local GIS datasets.
+- Local AI models.
+- Local documentation.
+- Local installation files.
+- Local backup files.
+
+No mandatory cloud service or external API shall be required.
+
+---
+
+# 3. SYSTEM USERS
+
+## 3.1 User Categories
+
+The system shall support the following user categories:
+
+1. Super Administrator.
+2. Organization Administrator.
+3. Farm Manager.
+4. Agricultural Engineer.
+5. Agronomist.
+6. GIS Specialist.
+7. Greenhouse Manager.
+8. Irrigation Engineer.
+9. Researcher.
+10. Farmer.
+11. Agricultural Operator.
+12. Auditor.
+
+## 3.2 User Management Requirements
+
+The system shall provide:
+
+- User registration.
+- User authentication.
+- User profile management.
+- Password management.
+- Role management.
+- Permission management.
+- Account activation and deactivation.
+- Session management.
+- Login history.
+- User activity tracking.
+
+## 3.3 Role-Based Access Control
+
+The system shall implement configurable role-based access control.
+
+Permissions shall include:
+
+- View.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Publish.
+- Export.
+- Import.
+- Manage users.
+- Manage AI models.
+- Manage system settings.
+
+---
+
+# 4. FUNCTIONAL REQUIREMENTS
+
+## FR-001: Organization Management
+
+The system shall support:
+
+- Multiple organizations.
+- Organization profiles.
+- Organization branches.
+- Organization administrators.
+- Organization users.
+- Organization-level permissions.
+- Organization activity reports.
+
+## FR-002: Farm Management
+
+The system shall support:
+
+- Multiple farms.
+- Farm registration.
+- Farm identification.
+- Farm ownership records.
+- Farm location.
+- Farm classification.
+- Farm boundary management.
+- Farm area calculations.
+- Farm operational records.
+- Farm photographs.
+- Farm histories.
+
+## FR-003: Land and Parcel Management
+
+The system shall support:
+
+- Land parcel registration.
+- Land boundary drawing.
+- Land area calculation.
+- Land-use classification.
+- Land ownership records.
+- Land suitability analysis.
+- Terrain information.
+- Elevation records.
+- Slope analysis.
+- Land utilization histories.
+
+## FR-004: Field Management
+
+The system shall support:
+
+- Agricultural field creation.
+- Field subdivision.
+- Plot creation.
+- Field identification.
+- Field area calculations.
+- Field boundary management.
+- Field classification.
+- Field histories.
+- Field status management.
+
+## FR-005: GIS Mapping
+
+The system shall provide an interactive GIS mapping interface.
+
+Required features:
+
+- Local map rendering.
+- Coordinate management.
+- Polygon drawing.
+- Line drawing.
+- Point placement.
+- Distance calculation.
+- Area calculation.
+- Map layers.
+- Layer visibility.
+- Geographic feature selection.
+- GeoJSON import.
+- GeoJSON export.
+- Local raster data visualization.
+- Coordinate reference system management.
+- Spatial analysis.
+
+All required geographic datasets must be available locally.
+
+## FR-006: 2D Farm Layout Designer
+
+The system shall provide an interactive 2D farm layout designer.
+
+Required features:
+
+- Drag-and-drop design.
+- Field boundary drawing.
+- Plot subdivision.
+- Crop bed creation.
+- Plant row creation.
+- Plant position generation.
+- Plant spacing configuration.
+- Grid snapping.
+- Measurement tools.
+- Crop color identification.
+- Object duplication.
+- Undo and redo.
+- Layout versioning.
+- Layout validation.
+- Layout printing.
+- PNG export.
+- SVG export.
+- PDF export.
+
+## FR-007: 3D Farm Layout Designer
+
+The system shall provide a 3D agricultural visualization environment.
+
+Required features:
+
+- Terrain visualization.
+- Field visualization.
+- Crop row visualization.
+- Tree placement.
+- Farm road visualization.
+- Agricultural building placement.
+- Greenhouse visualization.
+- Irrigation infrastructure visualization.
+- Water storage visualization.
+- Camera controls.
+- Object placement.
+- Layer visibility.
+- 2D and 3D layout synchronization.
+
+The 3D visualization shall use the same authoritative layout geometry as the 2D designer.
+
+## FR-008: Crop Master Data Management
+
+The system shall maintain a comprehensive crop database.
+
+Crop information shall include:
+
+- Scientific name.
+- Common name.
+- Crop family.
+- Crop category.
+- Crop species.
+- Crop variety.
+- Growth duration.
+- Growth stages.
+- Planting seasons.
+- Harvest seasons.
+- Temperature requirements.
+- Soil requirements.
+- Soil pH requirements.
+- Water requirements.
+- Light requirements.
+- Nutrient requirements.
+- Root characteristics.
+- Canopy characteristics.
+- Plant spacing.
+- Row spacing.
+- Pest susceptibility.
+- Disease susceptibility.
+- Crop rotation restrictions.
+- Companion crop relationships.
+
+The system shall allow administrators to add and modify crop information.
+
+## FR-009: Crop Allocation Management
+
+The system shall support:
+
+- Crop assignment to farms.
+- Crop assignment to fields.
+- Crop assignment to plots.
+- Crop variety allocation.
+- Planting date assignment.
+- Harvest date estimation.
+- Planting density calculation.
+- Crop suitability validation.
+- Crop allocation comparison.
+- Crop allocation history.
+
+## FR-010: Plant Spacing and Population Calculator
+
+The system shall calculate:
+
+- Plant-to-plant spacing.
+- Row-to-row spacing.
+- Plant population.
+- Seed requirements.
+- Planting density.
+- Bed utilization.
+- Border allowances.
+- Estimated usable planting area.
+
+For rectangular planting:
+
+Plant Population = Usable Planting Area / (Row Spacing × Plant Spacing)
+
+The system shall support metric and imperial measurement units.
+
+Calculations shall account for access paths, headlands, boundaries, and unusable areas.
+
+## FR-011: Crop Rotation Management
+
+The system shall support:
+
+- Multi-season crop planning.
+- Multi-year rotation planning.
+- Crop family tracking.
+- Nutrient management considerations.
+- Disease-break requirements.
+- Pest management considerations.
+- Rotation conflict detection.
+- Rotation suitability assessment.
+- Alternative rotation scenarios.
+
+## FR-012: Intercropping Management
+
+The system shall support:
+
+- Mixed cropping.
+- Row intercropping.
+- Strip intercropping.
+- Relay intercropping.
+- Companion planting.
+- Alley cropping.
+- Temporal intercropping.
+
+The system shall evaluate:
+
+- Light competition.
+- Root competition.
+- Water competition.
+- Nutrient competition.
+- Growth duration.
+- Canopy characteristics.
+- Harvest timing.
+- Crop compatibility.
+- Pest and disease relationships.
+- Operational compatibility.
+
+## FR-013: Greenhouse Management
+
+The system shall support:
+
+- Greenhouse registration.
+- Greenhouse dimensions.
+- Structural layout.
+- Growing beds.
+- Planting rows.
+- Walkways.
+- Ventilation zones.
+- Lighting zones.
+- Irrigation networks.
+- Crop allocation.
+- Growing environment records.
+- Production schedules.
+- Capacity calculations.
+
+## FR-014: Hydroponic Management
+
+The system shall support:
+
+- Nutrient Film Technique.
+- Deep Water Culture.
+- Drip Hydroponics.
+- Ebb and Flow.
+- Vertical Hydroponics.
+- Growing channels.
+- Nutrient reservoirs.
+- Water circulation.
+- pH monitoring records.
+- Electrical conductivity records.
+- Nutrient management.
+- Plant density calculations.
+
+## FR-015: Aquaponic Management
+
+The system shall support:
+
+- Fish tank locations.
+- Growing bed locations.
+- Water circulation layout.
+- Filtration infrastructure.
+- Water quality records.
+- Crop allocation.
+- System capacity.
+- Nutrient circulation records.
+
+## FR-016: Vertical Farming Management
+
+The system shall support:
+
+- Vertical farm registration.
+- Facility dimensions.
+- Rack layout.
+- Shelf layout.
+- Growing layer allocation.
+- Crop assignment.
+- Lighting zones.
+- Air circulation zones.
+- Nutrient distribution.
+- Plant population calculations.
+- Production cycle management.
+
+## FR-017: Orchard and Plantation Management
+
+The system shall support:
+
+- Orchard layout.
+- Tree placement.
+- Tree spacing.
+- Row orientation.
+- Plantation density.
+- Tree species.
+- Tree varieties.
+- Rootstock information.
+- Pollination compatibility.
+- Irrigation design.
+- Tree age.
+- Tree replacement records.
+
+## FR-018: Soil Management
+
+The system shall support:
+
+- Soil classification.
+- Soil texture.
+- Soil pH.
+- Organic matter.
+- Nitrogen.
+- Phosphorus.
+- Potassium.
+- Electrical conductivity.
+- Soil moisture.
+- Soil sampling.
+- Soil testing.
+- Soil zones.
+- Soil suitability analysis.
+
+## FR-019: Climate and Environmental Management
+
+The system shall record:
+
+- Temperature.
+- Relative humidity.
+- Rainfall.
+- Wind speed.
+- Solar radiation.
+- Evapotranspiration.
+- Frost.
+- Growing degree days.
+- Seasonal climate information.
+
+The system shall support manual data entry and local data import.
+
+## FR-020: Irrigation Design
+
+The system shall support:
+
+- Water source management.
+- Irrigation zone creation.
+- Main pipeline design.
+- Sub-main pipeline design.
+- Drip irrigation.
+- Sprinkler irrigation.
+- Pump records.
+- Valve records.
+- Water storage.
+- Irrigation schedules.
+- Water requirement calculations.
+- Irrigation infrastructure visualization.
+
+Hydraulic calculations shall use validated engineering methods.
+
+## FR-021: Fertilizer and Nutrient Management
+
+The system shall support:
+
+- Fertilizer master data.
+- Nutrient composition.
+- Crop nutrient requirements.
+- Soil-based fertilizer planning.
+- Fertilizer quantity calculation.
+- Fertigation planning.
+- Nutrient balance.
+- Fertilizer application records.
+
+## FR-022: Agricultural Operation Management
+
+The system shall support planning and recording of:
+
+- Land preparation.
+- Seed preparation.
+- Planting.
+- Irrigation.
+- Fertilization.
+- Cultivation.
+- Pest management.
+- Disease management.
+- Pruning.
+- Harvesting.
+- Post-harvest operations.
+
+## FR-023: Harvest and Yield Management
+
+The system shall support:
+
+- Harvest planning.
+- Harvest records.
+- Actual production recording.
+- Yield measurement.
+- Yield per hectare.
+- Yield per acre.
+- Yield per field.
+- Yield per crop.
+- Yield per variety.
+- Production comparison.
+- Historical production analysis.
+
+## FR-024: Agricultural Economic Management
+
+The system shall calculate:
+
+- Seed costs.
+- Fertilizer costs.
+- Irrigation costs.
+- Labor costs.
+- Machinery costs.
+- Energy costs.
+- Production costs.
+- Expected revenue.
+- Gross margin.
+- Scenario profitability.
+
+## FR-025: AI Crop Suitability
+
+The system shall recommend suitable crops based on:
+
+- Soil characteristics.
+- Soil pH.
+- Climate.
+- Temperature.
+- Rainfall.
+- Water availability.
+- Growing season.
+- Crop requirements.
+- Historical production data.
+
+The system shall provide explanations and identify missing or uncertain input data.
+
+## FR-026: AI Crop Allocation Optimization
+
+The system shall recommend crop allocation based on:
+
+- Available agricultural area.
+- Crop suitability.
+- Planting dates.
+- Water limitations.
+- Nutrient limitations.
+- Production objectives.
+- Financial objectives.
+- Crop rotation constraints.
+
+## FR-027: AI Crop Rotation Recommendation
+
+The system shall recommend crop rotations using:
+
+- Crop family.
+- Previous crops.
+- Soil conditions.
+- Nutrient considerations.
+- Pest and disease history.
+- Seasonal requirements.
+- Available crops.
+
+## FR-028: AI Intercropping Recommendation
+
+The system shall evaluate potential crop combinations using:
+
+- Crop compatibility.
+- Growth duration.
+- Root depth.
+- Canopy characteristics.
+- Light requirements.
+- Water requirements.
+- Nutrient requirements.
+- Spatial arrangement.
+
+## FR-029: AI Yield Prediction
+
+The system shall estimate agricultural production using:
+
+- Crop species.
+- Crop variety.
+- Plant population.
+- Soil data.
+- Climate data.
+- Planting date.
+- Historical yield.
+- Crop management records.
+
+Predicted yield shall be distinguished from actual measured yield.
+
+## FR-030: AI Irrigation Recommendation
+
+The system shall estimate irrigation requirements based on:
+
+- Crop water requirements.
+- Soil characteristics.
+- Weather records.
+- Crop growth stages.
+- Irrigation method.
+- Available water.
+- Evapotranspiration.
+
+Recommendations must include uncertainty and must not automatically operate physical irrigation equipment.
+
+## FR-031: AI Model Management
+
+The system shall support:
+
+- Model registration.
+- Model versioning.
+- Model training.
+- Model evaluation.
+- Model approval.
+- Model deployment.
+- Model rollback.
+- Prediction histories.
+- Model performance monitoring.
+
+All AI inference shall execute locally on CPU hardware.
+
+## FR-032: Reporting and Analytics
+
+The system shall provide:
+
+- Organization reports.
+- Farm reports.
+- Land reports.
+- Field reports.
+- Crop distribution reports.
+- Crop rotation reports.
+- Intercropping reports.
+- Soil reports.
+- Irrigation reports.
+- Greenhouse reports.
+- Vertical farming reports.
+- Production reports.
+- Yield reports.
+- Cost reports.
+- AI recommendation reports.
+
+## FR-033: Data Import and Export
+
+The system shall support:
+
+- CSV.
+- XLSX.
+- JSON.
+- GeoJSON.
+- KML.
+- SVG.
+- PNG.
+- PDF.
+- TIFF/GeoTIFF.
+
+Imported data shall be validated before database insertion.
+
+## FR-034: Offline Operation
+
+The system shall:
+
+- Operate without internet.
+- Authenticate local users.
+- Store data locally.
+- Run AI models locally.
+- Display locally stored maps.
+- Generate reports locally.
+- Import local files.
+- Export local files.
+- Install from local packages.
+- Back up locally.
+- Restore locally.
+
+No mandatory cloud service, external API, CDN, remote database, or online AI service shall be used.
+
+## FR-035: Audit and Version Management
+
+The system shall maintain:
+
+- User activity records.
+- Data modification histories.
+- Layout versions.
+- Crop allocation histories.
+- AI prediction histories.
+- Model version histories.
+- Approval records.
+- Import and export records.
+- Administrative histories.
+
+---
+
+# 5. NON-FUNCTIONAL REQUIREMENTS
+
+## NFR-001: Performance
+
+Normal operations should target response times below three seconds under the agreed test workload.
+
+Large GIS calculations and AI optimization tasks may execute asynchronously.
+
+## NFR-002: Availability
+
+All core functions must remain available without internet connectivity.
+
+## NFR-003: Security
+
+The system shall implement authentication, authorization, secure password storage, input validation, audit logging, and protected local storage.
+
+## NFR-004: Data Integrity
+
+The system shall validate relationships and maintain transaction-controlled database updates.
+
+## NFR-005: Scalability
+
+The system shall support multiple organizations, farms, fields, plots, crop varieties, and agricultural records.
+
+## NFR-006: Maintainability
+
+The application shall use modular architecture and documented APIs.
+
+## NFR-007: Usability
+
+The interface shall support desktop web browsers, responsive layouts, and intuitive agricultural workflows.
+
+## NFR-008: Backup and Recovery
+
+The system shall support scheduled local backups and complete restoration.
+
+## NFR-009: Accuracy
+
+Scientific calculations must be documented, validated, and tested against known reference cases.
+
+## NFR-010: Localization
+
+The system shall support configurable languages, measurement units, date formats, and agricultural calendars.
+
+---
+
+# 6. DATABASE REQUIREMENTS
+
+## 6.1 Database Configuration
+
+Database name: clis_database
+
+Database technology: MySQL 5.6.3 target build.
+
+Storage engine: InnoDB where verified.
+
+Relational integrity: Foreign keys.
+
+Primary keys: BIGINT UNSIGNED.
+
+Scientific measurements: DECIMAL.
+
+Geographic information: Validated GeoJSON stored as LONGTEXT or external local files.
+
+The database shall not depend on native JSON columns or modern MySQL spatial features that are unavailable in the selected baseline.
+
+## 6.2 Required Database Tables
+
+### Organization and Security
+1. organizations
+2. organization_branches
+3. users
+4. roles
+5. permissions
+6. role_permissions
+7. user_roles
+8. audit_logs
+
+### Farm and GIS
+9. farms
+10. land_parcels
+11. fields
+12. plots
+13. farm_boundaries
+14. gis_layers
+15. gis_features
+16. terrain_surfaces
+17. farm_structures
+18. farm_roads
+
+### Crop Master
+19. crop_families
+20. crops
+21. crop_varieties
+22. crop_characteristics
+23. crop_growth_stages
+24. crop_requirements
+25. crop_spacing_rules
+26. crop_seasons
+27. crop_diseases
+28. crop_pests
+
+### Layout
+29. layouts
+30. layout_versions
+31. layout_objects
+32. layout_layers
+33. crop_allocations
+34. planting_layouts
+35. planting_rows
+36. plant_positions
+37. planting_beds
+38. layout_constraints
+
+### Rotation and Intercropping
+39. rotation_plans
+40. rotation_cycles
+41. rotation_assignments
+42. crop_compatibility
+43. intercrop_systems
+44. intercrop_combinations
+45. intercrop_relationships
+46. crop_conflicts
+
+### Soil and Climate
+47. soil_types
+48. soil_samples
+49. soil_test_results
+50. soil_zones
+51. climate_stations
+52. climate_observations
+53. weather_profiles
+54. environmental_zones
+
+### Controlled Environment Agriculture
+55. greenhouses
+56. greenhouse_zones
+57. growing_beds
+58. hydroponic_systems
+59. hydroponic_channels
+60. aquaponic_systems
+61. vertical_facilities
+62. vertical_racks
+63. vertical_shelves
+64. grow_lights
+
+### Irrigation and Nutrients
+65. water_sources
+66. irrigation_zones
+67. irrigation_pipes
+68. irrigation_valves
+69. irrigation_emitters
+70. irrigation_schedules
+71. fertilizer_products
+72. nutrient_requirements
+73. fertilizer_plans
+74. nutrient_applications
+
+### Operations and Production
+75. farm_operations
+76. operation_tasks
+77. planting_records
+78. growth_observations
+79. harvest_records
+80. yield_measurements
+81. production_batches
+82. inventory_items
+83. farm_expenses
+84. farm_revenues
+
+### AI and Analytics
+85. ai_models
+86. ai_model_versions
+87. ai_datasets
+88. ai_training_jobs
+89. ai_predictions
+90. ai_recommendations
+91. ai_optimization_jobs
+92. ai_evaluations
+93. analytical_reports
+
+All tables shall include appropriate primary keys, foreign keys, indexes, timestamps, validation rules, and organizational access restrictions.
+
+---
+
+# 7. SYSTEM ARCHITECTURE REQUIREMENTS
+
+## 7.1 Architecture Style
+
+CLIS shall use a modular monolithic architecture with an independently managed Python AI service.
+
+## 7.2 Application Components
+
+### Frontend
+- Next.js.
+- React.
+- TypeScript.
+- Material-UI.
+- React-Leaflet.
+- Three.js.
+
+### Backend
+- Node.js 12.
+- Express.js.
+- REST API.
+- WebSocket.
+- Authentication.
+- Authorization.
+- Business logic.
+- Database access.
+- Reporting.
+
+### Database
+- MySQL.
+- Relational data.
+- Agricultural records.
+- Spatial metadata.
+- AI metadata.
+- Audit histories.
+
+### AI Service
+- Python 3.7.
+- Machine learning.
+- Scientific rule engine.
+- Crop allocation optimization.
+- Prediction engine.
+- Model registry.
+
+### Local Storage
+- GIS datasets.
+- Map tiles.
+- Agricultural images.
+- Reports.
+- AI models.
+- Backup archives.
+
+## 7.3 Frontend Modules
+
+The frontend shall contain:
+
+1. Dashboard.
+2. Organization Management.
+3. Farm Management.
+4. Land Management.
+5. Field Management.
+6. GIS Mapping.
+7. 2D Layout Designer.
+8. 3D Layout Designer.
+9. Crop Master Data.
+10. Crop Allocation.
+11. Crop Rotation.
+12. Intercropping.
+13. Greenhouse Designer.
+14. Hydroponics.
+15. Aquaponics.
+16. Vertical Farming.
+17. Orchard Designer.
+18. Soil Management.
+19. Climate Management.
+20. Irrigation Designer.
+21. Nutrient Management.
+22. Agricultural Operations.
+23. Harvest Management.
+24. Economic Analysis.
+25. AI Intelligence.
+26. Reports.
+27. User Administration.
+28. System Configuration.
+
+---
+
+# 8. API REQUIREMENTS
+
+## 8.1 API Standards
+
+Base URL:
+
+http://localhost:3000/api/v1
+
+All APIs shall use JSON requests and responses.
+
+The APIs shall implement authentication, authorization, input validation, error handling, pagination, filtering, and audit logging.
+
+## 8.2 Authentication APIs
+
+POST /auth/login
+
+POST /auth/logout
+
+GET /auth/profile
+
+POST /auth/change-password
+
+GET /auth/permissions
+
+## 8.3 Organization APIs
+
+GET /organizations
+
+POST /organizations
+
+GET /organizations/:id
+
+PUT /organizations/:id
+
+## 8.4 Farm APIs
+
+GET /farms
+
+POST /farms
+
+GET /farms/:id
+
+PUT /farms/:id
+
+DELETE /farms/:id
+
+GET /farms/:id/fields
+
+POST /farms/:id/fields
+
+## 8.5 GIS APIs
+
+GET /gis/layers
+
+POST /gis/import
+
+POST /gis/validate
+
+POST /gis/measure-area
+
+POST /gis/measure-distance
+
+GET /gis/features
+
+POST /gis/features
+
+## 8.6 Layout APIs
+
+GET /layouts
+
+POST /layouts
+
+GET /layouts/:id
+
+PUT /layouts/:id
+
+POST /layouts/:id/versions
+
+POST /layouts/:id/validate
+
+POST /layouts/:id/export
+
+## 8.7 Crop APIs
+
+GET /crops
+
+POST /crops
+
+GET /crops/:id
+
+GET /crops/:id/varieties
+
+POST /crops/:id/varieties
+
+GET /crops/:id/requirements
+
+POST /crop-allocations
+
+POST /crop-allocations/calculate
+
+## 8.8 Rotation APIs
+
+GET /rotation-plans
+
+POST /rotation-plans
+
+GET /rotation-plans/:id
+
+POST /rotation-plans/:id/validate
+
+## 8.9 Intercropping APIs
+
+GET /intercropping/relationships
+
+POST /intercropping/evaluate
+
+POST /intercropping/recommend
+
+## 8.10 Greenhouse APIs
+
+GET /greenhouses
+
+POST /greenhouses
+
+GET /greenhouses/:id
+
+POST /greenhouses/:id/layout
+
+## 8.11 Hydroponics APIs
+
+GET /hydroponics
+
+POST /hydroponics
+
+GET /hydroponics/:id
+
+POST /hydroponics/:id/layout
+
+## 8.12 Vertical Farming APIs
+
+GET /vertical-farms
+
+POST /vertical-farms
+
+GET /vertical-farms/:id
+
+POST /vertical-farms/:id/layout
+
+## 8.13 Soil APIs
+
+GET /soil/samples
+
+POST /soil/samples
+
+GET /soil/zones
+
+POST /soil/zones
+
+## 8.14 Irrigation APIs
+
+GET /irrigation/zones
+
+POST /irrigation/zones
+
+POST /irrigation/calculate
+
+GET /irrigation/schedules
+
+POST /irrigation/schedules
+
+## 8.15 AI APIs
+
+POST /ai/crop-suitability
+
+POST /ai/crop-allocation
+
+POST /ai/rotation
+
+POST /ai/intercropping
+
+POST /ai/yield-prediction
+
+POST /ai/irrigation
+
+GET /ai/models
+
+GET /ai/predictions
+
+POST /ai/models/train
+
+All long-running training and optimization jobs shall provide job identifiers and status information.
+
+---
+
+# 9. ARTIFICIAL INTELLIGENCE REQUIREMENTS
+
+## 9.1 AI Deployment
+
+AI shall operate completely locally.
+
+Required characteristics:
+
+- Python 3.7.
+- CPU-only inference.
+- Local training.
+- Local model storage.
+- Local model registry.
+- No mandatory cloud APIs.
+- No remote AI services.
+
+## 9.2 Recommended AI Models
+
+| Function | Model |
+|---|---|
+| Crop Suitability | Random Forest |
+| Crop Recommendation | Gradient Boosting |
+| Yield Prediction | Random Forest Regression |
+| Crop Classification | Decision Tree / Random Forest |
+| Disease Risk | Gradient Boosting |
+| Crop Rotation | Constraint Optimization |
+| Intercropping | Rule-Based Scoring |
+| Irrigation | Water Balance + Regression |
+| Farm Allocation | Linear / Integer Optimization |
+| Anomaly Detection | Isolation Forest |
+
+Model selection shall be based on actual agricultural dataset quality and validation results.
+
+## 9.3 AI Data Inputs
+
+- Soil data.
+- Climate data.
+- Crop data.
+- Variety data.
+- Farm dimensions.
+- Field dimensions.
+- Plant spacing.
+- Crop history.
+- Planting records.
+- Harvest records.
+- Water availability.
+- Fertilizer records.
+- Environmental measurements.
+
+## 9.4 AI Data Processing
+
+The system shall provide:
+
+1. Data validation.
+2. Data cleaning.
+3. Feature engineering.
+4. Training data preparation.
+5. Model training.
+6. Model evaluation.
+7. Model registration.
+8. Model deployment.
+9. Local inference.
+10. Performance monitoring.
+11. Model version control.
+12. Model rollback.
+
+## 9.5 AI Recommendation Safety
+
+AI predictions shall not automatically overwrite approved agricultural layouts.
+
+Recommendations shall contain:
+
+- Recommendation identifier.
+- Model identifier.
+- Model version.
+- Input data references.
+- Prediction result.
+- Confidence or uncertainty.
+- Explanation.
+- Date of execution.
+- Approval status.
+
+Agricultural professionals shall be able to review and approve recommendations.
+
+---
+
+# 10. SECURITY REQUIREMENTS
+
+The system shall implement:
+
+- Secure password hashing.
+- Role-based access control.
+- Session management.
+- CSRF protection.
+- Input validation.
+- SQL injection prevention.
+- Parameterized queries.
+- File upload validation.
+- Secure local storage.
+- Audit logging.
+- Administrative access restrictions.
+- Database access restrictions.
+- Local network isolation.
+- Backup encryption.
+
+The database and AI services shall not be directly exposed to ordinary client computers.
+
+The Express backend shall control access to these services.
+
+---
+
+# 11. OFFLINE DEPLOYMENT REQUIREMENTS
+
+The complete application shall work in an isolated local network.
+
+The system shall maintain:
+
+- Local web server.
+- Local database.
+- Local AI service.
+- Local map storage.
+- Local GIS data.
+- Local file storage.
+- Local authentication.
+- Local report generation.
+- Local backups.
+- Local installation packages.
+
+All frontend libraries, icons, fonts, maps, and assets must be hosted locally.
+
+External services shall be optional integrations only and must never be required for normal operation.
+
+---
+
+# 12. BACKUP AND RECOVERY
+
+The system shall support:
+
+- Manual backups.
+- Scheduled database backups.
+- GIS file backups.
+- Agricultural image backups.
+- AI model backups.
+- Configuration backups.
+- Full system backups.
+- Data restoration.
+- Backup integrity verification.
+- Recovery testing.
+
+Recommended schedule:
+
+| Backup | Frequency |
+|---|---|
+| Database | Daily |
+| Farm and GIS data | Daily |
+| AI models | After model updates |
+| Full system | Weekly |
+| Offline backup copy | Weekly |
+
+---
+
+# 13. REPORTING REQUIREMENTS
+
+The system shall generate:
+
+1. Organization Reports.
+2. Farm Reports.
+3. Land Utilization Reports.
+4. Field Reports.
+5. Crop Distribution Reports.
+6. Crop Rotation Reports.
+7. Intercropping Reports.
+8. Plant Population Reports.
+9. Soil Analysis Reports.
+10. Climate Reports.
+11. Irrigation Reports.
+12. Fertilizer Reports.
+13. Greenhouse Reports.
+14. Hydroponics Reports.
+15. Vertical Farming Reports.
+16. Harvest Reports.
+17. Yield Reports.
+18. Economic Reports.
+19. AI Recommendation Reports.
+20. Farm Performance Reports.
+
+Reports shall be exportable to PDF, XLSX, CSV, and other supported local formats.
+
+---
+
+# 14. USER INTERFACE REQUIREMENTS
+
+The system shall provide a modern agricultural dashboard.
+
+The dashboard shall display:
+
+- Total organizations.
+- Total farms.
+- Total land area.
+- Total fields.
+- Total plots.
+- Active crop allocations.
+- Crop distribution.
+- Upcoming planting.
+- Upcoming harvest.
+- Water utilization.
+- Expected production.
+- Agricultural costs.
+- AI recommendations.
+- Operational alerts.
+
+The interface shall provide consistent navigation and responsive layouts.
+
+The 2D and 3D layout designers shall be integrated with the farm and crop management modules.
+
+---
+
+# 15. PERFORMANCE REQUIREMENTS
+
+The system shall be tested against agreed hardware and workload profiles.
+
+Initial performance objectives:
+
+- Normal API operations: target below 3 seconds.
+- Dashboard loading: target below 3 seconds for standard datasets.
+- Layout editing: interactive response under normal workloads.
+- GIS processing: asynchronous for large datasets.
+- AI prediction: local CPU execution.
+- Reports: asynchronous for large reports.
+- Database: indexed queries and transaction management.
+
+Large agricultural datasets shall not block normal user operations.
+
+---
+
+# 16. TESTING REQUIREMENTS
+
+## 16.1 Unit Testing
+
+Test:
+
+- Crop calculations.
+- Plant population.
+- Spacing calculations.
+- Area calculations.
+- Rotation rules.
+- Compatibility rules.
+- Irrigation calculations.
+- Nutrient calculations.
+
+## 16.2 Integration Testing
+
+Test:
+
+- Frontend and backend.
+- Backend and database.
+- Backend and AI service.
+- GIS and layout engine.
+- Reporting and local storage.
+
+## 16.3 GIS Testing
+
+Test:
+
+- Coordinate validation.
+- Polygon validation.
+- Area accuracy.
+- Distance accuracy.
+- Geometry import and export.
+- Coordinate reference systems.
+
+## 16.4 AI Testing
+
+Test:
+
+- Training data quality.
+- Model accuracy.
+- Model generalization.
+- Prediction uncertainty.
+- CPU performance.
+- Model versioning.
+- Recommendation explanations.
+
+## 16.5 Offline Testing
+
+Disconnect internet access and verify:
+
+- Application startup.
+- User authentication.
+- Database access.
+- GIS rendering.
+- Layout editing.
+- AI inference.
+- Report generation.
+- File import and export.
+- Backup and restoration.
+
+## 16.6 Security Testing
+
+Test:
+
+- Authentication.
+- Authorization.
+- SQL injection.
+- CSRF.
+- File upload validation.
+- Session expiration.
+- Unauthorized access.
+- Audit logging.
+
+---
+
+# 17. IMPLEMENTATION ROADMAP
+
+## Phase 1: Project Foundation
+
+- Development environment.
+- Local installation.
+- Database architecture.
+- Backend architecture.
+- Frontend architecture.
+- Security foundation.
+
+## Phase 2: Organization and Farm Management
+
+- Organization management.
+- User management.
+- Farm registration.
+- Land parcels.
+- Fields.
+- Plots.
+
+## Phase 3: GIS and Layout Designer
+
+- GIS integration.
+- Local map rendering.
+- GeoJSON.
+- 2D layout designer.
+- Plot subdivision.
+- Plant rows.
+- Plant positions.
+
+## Phase 4: Crop Intelligence
+
+- Crop database.
+- Crop varieties.
+- Crop requirements.
+- Crop allocation.
+- Plant spacing.
+- Population calculation.
+
+## Phase 5: Advanced Crop Planning
+
+- Crop rotation.
+- Intercropping.
+- Crop compatibility.
+- Seasonal planning.
+- Planting schedules.
+
+## Phase 6: Controlled Environment Agriculture
+
+- Greenhouse designer.
+- Hydroponics.
+- Aquaponics.
+- Vertical farming.
+- Growing environment zones.
+
+## Phase 7: 3D Agricultural Design
+
+- Three-dimensional terrain.
+- 3D crop visualization.
+- Greenhouse visualization.
+- Irrigation infrastructure.
+- Farm structures.
+
+## Phase 8: Soil and Resource Management
+
+- Soil analysis.
+- Climate records.
+- Irrigation design.
+- Fertilizer planning.
+- Nutrient management.
+
+## Phase 9: AI Development
+
+- Local AI engine.
+- Crop suitability.
+- Crop allocation.
+- Crop rotation.
+- Intercropping.
+- Yield prediction.
+- Irrigation recommendations.
+- Optimization engine.
+
+## Phase 10: Production and Economics
+
+- Agricultural operations.
+- Harvest management.
+- Yield analysis.
+- Cost analysis.
+- Profitability reports.
+
+## Phase 11: Enterprise Features
+
+- Multi-organization management.
+- Advanced permissions.
+- Audit management.
+- Advanced reporting.
+- Backup and recovery.
+
+## Phase 12: Final Testing and Deployment
+
+- Functional testing.
+- Integration testing.
+- Security testing.
+- Performance testing.
+- Offline testing.
+- User acceptance testing.
+- Production installation.
+
+---
+
+# 18. ACCEPTANCE CRITERIA
+
+The initial production release shall be accepted when:
+
+1. Users can authenticate locally.
+2. Multiple organizations can be managed.
+3. Multiple farms can be registered.
+4. Agricultural land can be mapped.
+5. Fields and plots can be created.
+6. 2D layouts can be designed and saved.
+7. 3D layouts can be visualized.
+8. Crop master data can be maintained.
+9. Crops can be allocated to plots.
+10. Plant populations can be calculated.
+11. Crop rotation plans can be managed.
+12. Intercropping can be evaluated.
+13. Greenhouses can be designed.
+14. Hydroponic systems can be planned.
+15. Vertical farms can be designed.
+16. Soil information can be managed.
+17. Irrigation systems can be planned.
+18. Local AI recommendations can be generated.
+19. Yield predictions can be recorded.
+20. Reports can be generated.
+21. User permissions can be enforced.
+22. Audit histories can be reviewed.
+23. Backups can be restored.
+24. All core functions work without internet access.
+
+---
+
+# 19. FUTURE ENHANCEMENT REQUIREMENTS
+
+The architecture should allow future integration of:
+
+- Agricultural IoT sensors.
+- Soil moisture sensors.
+- Weather stations.
+- Automated irrigation controllers.
+- Drone imagery.
+- Satellite imagery.
+- Computer vision.
+- Plant disease identification.
+- Weed detection.
+- Plant counting.
+- Agricultural machinery.
+- GPS equipment.
+- Robotics.
+- Agricultural digital twins.
+- Advanced 3D simulations.
+- Advanced production forecasting.
+- Automated greenhouse monitoring.
+
+Future integrations must preserve the local-only operating policy unless the owner explicitly changes it.
+
+---
+
+# 20. FINAL PROJECT DEFINITION
+
+**Project:** Crop Layout Intelligence System (CLIS)
+
+**Version:** 1.0
+
+**Platform:** Web Application
+
+**Deployment:** Fully Local / Offline
+
+**Backend:** Node.js 12 + Express.js
+
+**Frontend:** Next.js 12 + TypeScript + Material-UI
+
+**Database:** MySQL 5.6.3 target build
+
+**AI:** Python 3.7, Local CPU-based
+
+**Mapping:** React-Leaflet
+
+**3D Visualization:** Three.js
+
+**GIS:** GeoJSON and local GIS datasets
+
+**Communication:** REST API and WebSocket
+
+**Development IDE:** Visual Studio Code
+
+**Agricultural Scope:** All agricultural environments
+
+**Architecture:** Modular monolithic application with independent local AI engine.
+
+**Primary Goal:** Develop a comprehensive, scientifically informed, intelligent, offline agricultural planning and crop layout platform.
+
+**END OF SOFTWARE REQUIREMENTS SPECIFICATION**
