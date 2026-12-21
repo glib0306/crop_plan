@@ -1,0 +1,59 @@
+{
+  "name": "clis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CLIS monorepo root: one shared node_modules for backend/, frontend/ and shared/ (npm 6 has no workspaces; Node resolves packages upward from each folder)",
+  "engines": {
+    "node": ">=12.22.0 <13",
+    "npm": ">=6.14.0 <7"
+  },
+  "scripts": {
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm start --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend",
+    "typecheck": "npm run typecheck --prefix frontend",
+    "create-admin": "npm run create-admin --prefix backend --"
+  },
+  "dependencies": {
+    "@emotion/react": "11.10.4",
+    "@emotion/styled": "11.10.4",
+    "@mui/icons-material": "5.10.6",
+    "@mui/material": "5.10.6",
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.6",
+    "dotenv": "8.6.0",
+    "express": "4.18.2",
+    "helmet": "4.6.0",
+    "leaflet": "1.9.3",
+    "mysql": "2.18.1",
+    "next": "12.3.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-leaflet": "3.2.5",
+    "three": "0.137.0",
+    "ws": "7.5.9"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "2.4.2",
+    "@types/cookie-parser": "1.4.3",
+    "@types/express": "4.17.13",
+    "@types/jest": "27.4.1",
+    "@types/leaflet": "1.9.0",
+    "@types/mysql": "2.15.21",
+    "@types/node": "12.20.55",
+    "@types/react": "18.0.28",
+    "@types/react-dom": "18.0.11",
+    "@types/supertest": "2.0.12",
+    "@types/three": "0.137.0",
+    "@types/ws": "7.4.7",
+    "jest": "27.5.1",
+    "supertest": "6.2.4",
+    "ts-jest": "27.1.4",
+    "typescript": "4.9.5"
+  }
+}

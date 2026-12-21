@@ -1,7 +1,7 @@
 # CLIS — Crop Layout Intelligence System
 
 Offline, local web application for agricultural layout planning, built to the SRS v1.0
-technology baseline: **Node.js 12 + Express**, **Next.js 12 + TypeScript + Material-UI**,
+technology baseline: **Node.js 12 (npm 6) + Express**, **Next.js 12 + React 18 + TypeScript + Material-UI**,
 **MySQL 5.6**, **Python 3.7 (CPU)**, **React-Leaflet**, **Three.js**, **GeoJSON**, **WebSocket**.
 
 ```
@@ -15,6 +15,7 @@ Only port 3000 needs to be reachable from client computers. The API, database an
 
 | Path | Contents |
 |---|---|
+| `package.json` | Root package: every npm dependency of `backend/` and `frontend/`, installed once into a single shared `node_modules/` at the root (see "npm dependencies") |
 | `database/generate_schema.py` → `schema.sql` | All 93 SRS tables plus 4 documented additions the SRS asks for but gives no table: `user_sessions`, `environment_records` (climate and water-quality readings), `pumps` (pump records) and `nutrient_solutions` (hydroponic/vertical recipes). `database/migrations/001_srs_gaps.sql` then `002_nutrient_solutions.sql` upgrade a database created from an earlier schema, generated so every table follows the MySQL 5.6.3 rules below |
 | `database/generate_seed.py` → `seed.sql` | 219 permissions, the 12 user-category roles, crop families, 15 reference crops (requirements, FAO-56 Kc stages, spacing, compatibility), AI model registry, soil types, fertilisers |
 | `shared/layout.ts` | Authoritative layout geometry (validation, overlaps, plant rows/positions) used by the API, the 2D designer and the 3D view |
@@ -30,21 +31,44 @@ no fractional seconds, no native JSON (GeoJSON is validated and stored as `LONGT
 indexes (features carry a bounding box with an ordinary index), and indexed `VARCHAR` limited to 191 characters
 (767-byte prefix limit with utf8mb4). **It has been loaded and exercised on MariaDB 10.4 but not yet on MySQL 5.6.3 itself**; see "Verification".
 
+## npm dependencies
+The whole project uses **one `node_modules/` at the repository root**. npm 6 has no workspaces, so this relies on
+Node's normal lookup: Node, TypeScript, webpack (Next.js) and Jest search parent folders for `node_modules`, so
+`backend/`, `frontend/` and `shared/` all find the root copy.
+
+* All dependencies are declared in the root `package.json`. `backend/package.json` and `frontend/package.json` keep
+  only their scripts and settings, with no dependencies.
+* Run `npm install` (or `npm ci`) **only at the root**. Running it inside `backend/` or `frontend/` would create a
+  second copy.
+* npm 6 only puts a package's own `node_modules/.bin` on the PATH, so the `backend/` and `frontend/` scripts call their
+  tools directly (for example `node ../node_modules/next/dist/bin/next build`). `cd backend; npm start` and
+  `cd frontend; npm run build` therefore still work.
+* The lockfile is the root `package-lock.json`. The old `backend/package-lock.json` and `frontend/package-lock.json` are
+  no longer used.
+* Shortcuts from the root: `npm run build` (backend, then frontend), `npm run build:backend`, `npm run build:frontend`,
+  `npm test`, `npm run typecheck`, `npm run start:backend`, `npm run start:frontend`, `npm run create-admin -- <args>`.
+* Versions: React 18.2.0, Next.js 12.3.4 and TypeScript 4.9.5. TypeScript has to be 4.8 or newer, because with one shared
+  `node_modules` the frontend typecheck also reads Babel type files (installed with Jest) that use 4.8 syntax.
+  react-leaflet stays at 3.2.5. npm warns that it expects React 17, but it works with React 18.
+
 ## Installation (offline)
-The simplest route is `scripts/package-offline.ps1` on a connected machine (see `docs/INSTALL-OFFLINE.md`); it has been syntax-checked but not yet run end to end. Manually: prepare once on a connected machine, then copy everything to the isolated network:
-`node_modules` of `backend/` and `frontend/` (or `npm pack` / an offline npm cache), the MySQL 5.6 installer,
+The intended route is `scripts/package-offline.ps1` on a connected machine (see `docs/INSTALL-OFFLINE.md`), but it
+**has not yet been updated for the shared root `node_modules`**. It still runs `npm ci` inside `backend/` and
+`frontend/` and expects `backend/node_modules` and `frontend/node_modules`, so use the manual route until it is.
+Manually: prepare once on a connected machine (`npm install` at the root), then copy everything to the isolated network:
+the root `node_modules/` (or `npm pack` / an offline npm cache), the MySQL 5.6 installer,
 Python 3.7, optionally scikit-learn wheels (`ai-service/requirements-optional.txt`), and any map tiles for `frontend/public/tiles`.
 
 1. Install MySQL 5.6 and create `.env` from `.env.example`.
 2. `./scripts/setup-database.ps1` (needs `MYSQL_ROOT_PASSWORD` and `DB_PASSWORD` set). It creates the schema and seed data and a least-privilege `clis_app` user.
-3. `cd backend; npm run build; $env:CLIS_ADMIN_PASSWORD='…'; npm run create-admin -- admin "Administrator"`
-4. `cd frontend; npm run build`
-5. `./scripts/start-all.ps1`, then open http://localhost:3000.
+3. `npm run build` at the root (backend and frontend), then `$env:CLIS_ADMIN_PASSWORD='…'; npm run create-admin -- admin "Administrator"`.
+   Per package also works: `cd backend; npm run build` and `cd frontend; npm run build`.
+4. `./scripts/start-all.ps1`, then open http://localhost:3000.
 
 Regenerate SQL after changing the generators: `python database/generate_schema.py; python database/generate_seed.py`.
 
 ## Tests
-* `cd backend; npm test`: 156 tests in 9 suites, none of which needs MySQL.
+* `npm test` at the root (or `cd backend; npm test`): 159 tests in 9 suites, none of which needs MySQL.
   * Calculations against reference cases: FAO-56 Example 8 Ra, Hazen-Williams, the SRS population formula, geodesic area and
     distance, rotation, intercropping and layout rules, fertiliser method (N120/P60/K60 → DAP 130.4, MOP 100, urea 209.8 kg/ha),
     GDD, gross margin, orchard densities, aquaponic sizing, Horn slope, bilinear terrain heights, plot subdivision.
@@ -94,6 +118,11 @@ Legend: ✅ implemented · ◐ partial · ○ not started (schema tables exist f
 | SRS 12 Backup | ✅ | Scripts with checksums, encryption, restore verification, all storage folders; backups listed in Administration with an age warning |
 
 ## Verification
+**Verified after the move to a shared root `node_modules` and React 18 (21 December 2026):** on Node 12.22.12 and
+npm 6.14.16, a clean `npm install` at the root, the backend build, 159 Jest tests, the frontend typecheck and `next build`
+all succeed, with no `node_modules/` created under `backend/` or `frontend/`. The end-to-end checks below have not been
+repeated on this setup, and the backend has not been started since (it needs MySQL).
+
 **Verified (19–20 December 2026):**
 * Backend and frontend TypeScript compile; `next build` succeeds (26 pages); 156 Jest tests and 30 Python tests pass.
 * Database: `schema.sql` and `seed.sql` load with `sql_mode = STRICT_TRANS_TABLES` on MariaDB 10.4 (97 tables,
